@@ -1,0 +1,21 @@
+@echo off
+setlocal enabledelayedexpansion
+
+:: Ha nincs param�ter, f� ciklus fut
+if "%~1"=="" (
+    set count=0
+    :loop
+    set /a count+=1
+    start "uwu_window_!count!" cmd /k "%~f0" child
+    if !count! lss 100 goto loop
+    exit /b
+)
+
+:: Ha "child" param�ter, akkor a figyel� m�d indul
+:childloop
+set /p input=>
+if /i "%input%"=="uwu" (
+    taskkill /f /fi "WINDOWTITLE eq uwu_window*" >nul
+    exit
+)
+goto childloop
